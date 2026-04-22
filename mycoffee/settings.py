@@ -83,8 +83,11 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'  # ← غيرنا الاسم لتجنب �
 STATICFILES_DIRS = [
     BASE_DIR / 'mycoffee/static'
 ]
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+# قديم
+#STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
+# جديد
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedStaticFilesStorage'
 MEDIA_ROOT = BASE_DIR / 'media'
 MEDIA_URL = '/media/'
 
