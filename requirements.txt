@@ -1,7 +1,7 @@
 django==4.2.30
 djangorestframework==3.16.1
 django-crispy-forms==1.11.2
-psycopg2-binary==2.8.6
+psycopg2-binary==2.9.10
 gunicorn==23.0.0
 whitenoise==6.11.0
 dj-database-url==3.0.1
