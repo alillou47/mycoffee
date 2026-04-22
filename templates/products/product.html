@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} {{prod.name}}{% endblock %}
+
+{% block content %}
+  
+<div class="my-form container p-5 my-5 rounded border border-warning">
+    <form id="FrmAddToCart" action ="{% url 'add_to_cart' %}"> 
+        <h2 class="text-center">Product Details</h2>
+            {% include "partials/_alert.html" %}
+
+        <hr>
+
+        <section>
+            
+              <div class="row p-5 " >
+
+                <div class="card mb-3 w-100" >
+                  <div class="row no-gutters">
+                    <div class="col-md-4">
+                      <img src="{{prod.photo.url}}" class="card-img-top" alt="{{prod.name}}" style="width: 18rem; height: 18rem;">
+                    </div>
+                    <div class="col-md-8">
+                      <div class="card-body">
+                        <h5 class="card-title" id="productName">Product Name: {{prod.name}}</h5>
+                        <hr>
+                        <p class="card-text" id="description">Description: {{prod.description}}</p>
+                        <hr>
+                        <p class="card-text">Current Price: <span id="price" class="bg-dark text-light rounded-circle p-2">{{prod.price}} DA </span></p>
+                        <hr>
+                        <a class="btn btn-warning" data-toggle="modal" data-target="#ChoiseQTY">Add To Cart</a>
+                        <!-- Modal -->
+                          <!-- Modal -->
+                          <div class="modal fade" id="ChoiseQTY" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered" role="document">
+                              <div class="modal-content">
+                                <div class="modal-header">
+                                  <h5 class="modal-title" id="staticBackdropLabel">Select Quantity</h5>
+                                  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                  </button>
+                                </div>
+                                <div class="modal-body">
+                                  <label for="inputQTY">Quantity: </label>
+                                  <input type="text" class="form-control" name="qty" id="inputQTY" value="1" placeholder="" required>
+                                  <input type="hidden" name="prod_id" value="{{prod.id}}">
+                                  <input type="hidden" name="price" value="{{prod.price}}">
+                                  </div>
+                                <div class="modal-footer">
+                                  <button type="button" class="btn btn-secondary" id="btnClose" data-dismiss="modal">Close</button>
+                                  <button  class="btn btn-warning" onclick="addToCart()">Confirm</button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        <a
+                          href="{% url 'product_favorite' prod_fav_id=prod.id %}"
+                          class="btn btn-warning text-white">
+                            <svg class="bi bi-star-fill" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.283.95l-3.523 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                            </svg>
+                        </a>
+
+                        <hr>
+                        <a href="{% url 'products' %}" class="btn btn-warning">All Products</a>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            
+        </section>
+    
+
+    </form>
+  <script>
+    function addToCart(){
+      document.getElementById('btnClose').click();
+      document.getElementById('FrmAddToCart').submit();
+    }
+  </script>
+</div>
+
+{% endblock content %}
+

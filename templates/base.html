@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}"><!-- OLD <link rel="stylesheet" href="css/bootstrap.min.css">-->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/pretty-checkbox.min.css' %}">
+    <title>My Coffee | {% block title %}{% endblock %}</title>
+</head>
+<body>
+
+    {% include 'partials/_navbar.html' %}
+
+    {% block content %}
+
+    {% endblock %}
+
+    {% include 'partials/_footer.html' %}
+
+    <script src="{% static 'js/jquery-3.4.1.slim.min.js' %}"></script>
+    <script src="{% static 'js/popper.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+    <script>
+        $(function () {
+            $('[data-toggle="popover"]').popover()
+        })
+        $(".year").text( (new Date).getFullYear() );
+        //<!-- model ChoiseQTY عندما يختار الكمية يظهر المؤشر في  When the quantity is selected, the indicator appears input-->
+        $(document).ready(function(){ // When a document is ready عندما يكون  جاهز
+            $("#ChoiseQTY").on('shown.bs.modal',function(){ // It is executed when the modal appears --- model يتم تنفيذه عند ظهور 
+                $(this).find('#inputQTY').focus(); // واجعل مؤشر فوق  inputQTY ابحث  في داخله عن  
+                $(this).find('#inputQTY').select(); // عند نقر عليه يظهر محدد When you click on it, it appears selected
+            });
+        });
+
+    </script>
+
+</body>
+</html>

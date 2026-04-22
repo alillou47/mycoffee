@@ -1,0 +1,13 @@
+@"
+services:
+  - type: web
+    name: mycoffee
+    env: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn mycoffee.wsgi:application"
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: False
+"@ | Out-File -FilePath render.yaml -Encoding utf8

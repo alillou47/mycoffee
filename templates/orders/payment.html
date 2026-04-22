@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Chekout{% endblock %}
+
+{% block content %}
+<div class="my-form container p-5 my-5 rounded border border-warning">
+    <h2 class="text-center">CheckOut</h2>
+    {% include "partials/_alert.html" %}
+    <hr>
+    
+    {% if is_added == True %}
+    <form method="POST" style="display: none;">
+    {% else %}
+    <form method="POST">
+    {% endif %}     
+    {% csrf_token %}
+    {% if orderdetails %}
+        <h5>
+            
+            order Number: <span class="my-num">{{order.id}}</span>
+            <span class=" float-right" > Item: <span class="my-num ">{{item}}</span> Total: <span class="my-num">{{total}}</span> DA
+            </span>
+
+        </h5>
+
+        </br>
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                <label for="inputShipmentAddress">Shipment Address</label>
+                <input type="text" class="form-control" name="shipment_address" id="inputShipmentAddress" required value="{{shipment_address}}">
+            </div>
+            <div class="form-group col-md-6">
+                <label for="inputShipmentPhone">Shipment Phone</label>
+                <input type="text" class="form-control" name="shipment_phone" id="inputShipmentPhone" required value="{{shipment_phone}}">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                <label for="inputCardNumber">Card Number</label>
+                <input type="text" class="form-control" name="city" id="inputCardNumber" placeholder="1111222233334444" required value="{{card_number}}"> 
+            </div>
+            <div class="form-group col-md-4">
+                <label for="inputExpire">Expire</label>
+                <input type="text" class="form-control" name="expire" id="inputExpire" placeholder="MM/YY" required value="{{expire}}">
+            </div>
+            <div class="form-group col-md-2">
+                <label for="inputSecurityCode">Security code</label>
+                <input type="text" class="form-control" name="security_code" id="inputSecurityCode" placeholder="123" required value="{{security_code}}">
+            </div>
+        </div>
+        
+        <button type="submit" name="BtnPayment" class="btn btn-warning">Payment</button>
+        <a href="{% url 'cart' %}" class="btn btn-outline-secondary float-right m-1">Cart Details</a>
+    
+    {% else %}
+        
+        <h5 class="alert alert-warning">
+            No order here
+            <a href="{% url 'products' %}" class="text-dark"> All Products</a>
+
+        </h5>
+    {% endif %}
+    </form>
+
+</div>
+
+{% endblock content %}
